@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI & Body Metrics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logorow">
+                <div class="logomark">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                        <path d="M9 2C9 2 5 5 5 9.5C5 12 6.8 14 9 14C11.2 14 13 12 13 9.5C13 5 9 2 9 2Z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M7 10L9 8L11 10" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="logoText">BodyMetrics</span>
+            </div>
+            <p class="tagline">BMI | Ideal Weight | Body Fat Estimate | Caloric Needs</p>
+        </header>
+
+        <div class="card">
+            <div class="unitToggle">
+                <button class="toggleBtn active" id="button-Metric" onclick="setUnit('metric')">Metric</button>
+                <button class="toggleBtn" id="button-Imperial" onclick="setUnit('imperial')">Imperial</button>
+            </div>
+
+            <div class="inputGrid">
+                <div class="inputGroup">
+                    <label for="">Height</label>
+                    <div class="inputWrap" id="heightWrap1">
+                        <input type="number" id="heightCm" placeholder="175" min="50" max="280">
+                        <span class="unit-label">cm</span>
+                    </div>
+                </div>
+                <div class="inputGroup">
+                    <label for="">Weight</label>
+                    <div class="inputWrap">
+                        <input type="number" id="weightKg" placeholder="70" min="10" max="500">
+                        <span class="unit-label">kg</span>
+                    </div>
+                </div>
+                <div class="inputGroup" id="imperialHeightGroup" style="display: none;">
+                    <label for="">Height</label>
+                    <div style="display: flex; gap: 8px;">
+                        <div class="inputWrap">
+                            <input type="number" id="heightFt" placeholder="5" min="1" max="9">
+                            <span class="unit-label">ft</span>
+                        </div>
+                        <div class="inputWrap" style="flex:1;">
+                            <input type="number" id="heightIn" placeholder="9" min="0" max="11">
+                            <span class="unit-label">in</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="inputGroup" id="imperialWeightGroup" style="display: none;">
+                    <label for="">Weight</label>
+                    <div class="inputWrap">
+                        <input type="number" id="weightLbs" placeholder="154" min="20" max="1000">
+                        <span class="unit-label">lbs</span>
+                    </div>
+                </div>
+
+                <div class="inputGroup">
+                    <label for="">Age</label>
+                    <div class="inputWrap inputGroupAge">
+                        <input type="number" id="age" placeholder="28" min="5" max="120">
+                        <span class="unit-label">yrs</span>
+                    </div>
+                </div>
+                <div class="inputGroup">
+                    <label for="">Biological Sex</label>
+                    <div class="genderRow">
+                        <button class="genderBtn active" id="btnMale" onclick="setGender('male')">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="5.5" cy="8.5" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 5.5L12 2M12 2H9.5M12 2V4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                            Male
+                        </button>
+                        <button class="genderBtn" id="btnFemale" onclick="setGender('female')">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="6" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M7 9.5V12.5M5.5 11H8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                            Female
+                        </button>
+                    </div>
+                </div>
+
+                <div class="inputGroup full">
+                    <label for="">Activity Level</label>
+                    <div class="inputWrap" style="position: relative;">
+                        <select name="" id="activity" style="width:100%; padding: 13px 16px; background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--r-md); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; color: var(--text); outline: none; cursor: pointer; appearance: none; -webkit-appearance: none">
+                            <option value="1.2">Sedentary - Little or no exercise</option>
+                            <option value="1.375">Lighly active - 1-3 days/week</option>
+                            <option value="1.55" selected>Moderately active - 3-5 days/week </option>
+                            <option value="1.725">Very Active - 6-7 days/week </option>
+                            <option value="1.9">Extra active - physical job or 2× training</option>
+                        </select>
+                        <span style="position: absolute; right: 14px; pointer-events: none; color: var(--text3);">
+                            <svg width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="calcBtn" onclick="calculate()">Calculate my metrics</button>
+        </div>
+
+        <div class="card results" id="resultsCard">
+            <div class="gauge-section">
+                <div class="gaugeWrap">
+                    <svg id="gaugeSvg" width="280" height="160" viewBox="0 0 280 160">
+                        <path id="trackUnder"  d="" fill="none" stroke="#F1F5F9" stroke-width="18" stroke-linecap="round"/>
+                        <path id="trackOver"   d="" fill="none" stroke="#F1F5F9" stroke-width="18" stroke-linecap="round"/>
+                        <path id="trackNormal" d="" fill="none" stroke="#F1F5F9" stroke-width="18" stroke-linecap="round"/>
+                        <path id="trackObese"  d="" fill="none" stroke="#F1F5F9" stroke-width="18" stroke-linecap="round"/>
+                        <path id="gaugeArc" d="" fill="none" stroke-width="18" stroke-linecap="round" stroke="var(--normal)" style="transition:stroke-dasharray .8s cubic-bezier(.4,0,.2,1),stroke .4s"/>
+                        <text x="16"  y="152" font-family="DM Sans,sans-serif" font-size="10" fill="#94A3B8" text-anchor="middle">16</text>
+                        <text x="77"  y="58"  font-family="DM Sans,sans-serif" font-size="10" fill="#94A3B8" text-anchor="middle">18.5</text>
+                        <text x="140" y="30"  font-family="DM Sans,sans-serif" font-size="10" fill="#94A3B8" text-anchor="middle">25</text>
+                        <text x="203" y="58"  font-family="DM Sans,sans-serif" font-size="10" fill="#94A3B8" text-anchor="middle">30</text>
+                        <text x="264" y="152" font-family="DM Sans,sans-serif" font-size="10" fill="#94A3B8" text-anchor="middle">40</text>
+                    </svg>
+                    <div class="gauge-bmi-number" id="gaugeBmiNumber">-</div>
+                    <div class="gauge-bmi-label" id="gaugeBmiLabel" style="color: var(--normal);">-</div>
+                </div>
+                <p class="gauge-note" id="gaugeNote"></p>
+            </div>
+
+            <div class="bmiScale" id="bmiScale">
+                <div class="bmiScaleSeg" style="background: var(--underweight); flex: 2.5;"></div>
+                <div class="bmiScaleSeg" style="background: var(--normal); flex: 6.5;"></div>
+                <div class="bmiScaleSeg" style="background: var(--overweight); flex: 5;"></div>
+                <div class="bmiScaleSeg" style="background: var(--obese); flex: 10;"></div>
+            </div>
+            <div class="scaleLabels">
+                <span>Underweight</span>
+                <span>Normal</span>
+                <span>Overweight</span>
+                <span>Obese</span>
+            </div>
+
+            <div class="metricsGrid">
+                <div class="metricCard">
+                    <div class="metricValue" id="mBMI">-</div>
+                    <div class="metricUnit">kg/m²</div>
+                    <div class="metricLabel">BMI</div>
+                </div>
+                <div class="metricCard">
+                    <div class="metricValue" id="mBF">-</div>
+                    <div class="metricUnit">%</div>
+                    <div class="metricLabel">Body fat est.</div>
+                </div>
+                <div class="metricCard">
+                    <div class="metricValue" id="mBMR">-</div>
+                    <div class="metricUnit">kcal</div>
+                    <div class="metricLabel">BMR</div>
+                </div>
+                <div class="metricCard">
+                    <div class="metricValue" id="mTDEE">-</div>
+                    <div class="metricUnit">kcal/day</div>
+                    <div class="metricLabel">Daily needs</div>
+                </div>
+                <div class="metricCard">
+                    <div class="metricValue" id="mIdeal">-</div>
+                    <div class="metricUnit" id="mIdealUnit">kg</div>
+                    <div class="metricLabel">Ideal Weight</div>
+                </div>
+                <div class="metricCard">
+                    <div class="metricValue" id="mLBM">-</div>
+                    <div class="metricUnit" id="mLBMUnit">kg</div>
+                    <div class="metricLabel">Lean mass</div>
+                </div>
+            </div>
+
+            <div class="infoRows" id="infoRows"></div>
+
+            <p class="disclaimer">This tool uses established formulas (Milfflin-St Jeor BMR, Deurenberg body fat, Devine ideal weight). Results are estimates, not a substitute for medical advice.</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
