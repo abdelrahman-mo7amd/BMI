@@ -4,6 +4,11 @@ The website is clean, user-friendly, and allows users to calculate their BMI and
 notice: no frameworks, no libraries, no installation needed. (PEAK SIMPLICITY)
 
 ---
+# AI Declarition
+
+I have used AI in telling me the calculations, to find the body mass index, and other equations needed.
+
+---
 
 ## What it does
 
@@ -15,20 +20,6 @@ The user provides their height, weight, age, sex, and activity level. When the u
 **Total Daily Energy Expenditure (TDEE)** - is calculated using BMR multiplied by the activity factor.
 **Ideal Body Weight** - is calculated using the Devine formula.
 **Lean Body Mass** - is calculated using the Boer formula.
-
-The gauge will animate and change color, based on which BMI category the user is currently in: Underweight, Normal, Overweight, Obese. The BMI scale bar located at the bottom of the page, highlights the user's BMI category.
-
----
-
-## Project structure
-
-```
-bmi-project/
-├── index.html
-├── style.css
-├── README.md
-└── app.js
-```
 
 ---
 
